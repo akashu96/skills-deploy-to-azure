@@ -9,7 +9,7 @@ on:
     types: [labeled]
 
 env:
-  IMAGE_REPOSITORY_URL: ghcr.io
+  IMAGE_REGISTRY_URL: ghcr.io
   DOCKER_IMAGE_NAME: akashu96-azure-ttt
   AZURE_WEBAPP_NAME: akashu96-ttt-app
 
@@ -31,7 +31,7 @@ jobs:
           
       - uses: actions/upload-artifact@v4
         with:
-          name: webpack artifact
+          name: webpack artifacts
           path: public/
 
   Build-Docker-Image: 
@@ -44,9 +44,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download built artifact
-        uses: action/download-artifact@v4
+        uses: actions/download-artifact@v4
         with:
-          name: webpack artifact
+          name: webpack artifacts
           path: public
 
       - name: Log in to GHCR
@@ -62,7 +62,7 @@ jobs:
         with:
           images: ${{env.IMAGE_REGISTRY_URL}}/${{ github.repository }}/${{env.DOCKER_IMAGE_NAME}}
           tags: |
-            type=sha, format=long, prefix=
+            type=sha,format=long,prefix=
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
